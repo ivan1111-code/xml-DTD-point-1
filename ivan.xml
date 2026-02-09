@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE timeTable [
+    <!ELEMENT timeTable (complexes, lessons)>
+    
+    <!ELEMENT complexes (complex+)>
+    <!ELEMENT complex (name?, adress?)>
+    <!ATTLIST complex code ID #REQUIRED>
+    
+    <!ELEMENT lessons (lesson+)>
+    <!ELEMENT lesson (date?, time?)>
+    <!ATTLIST lesson no ID #REQUIRED>
+    <!ATTLIST lesson complex IDREF #REQUIRED>
+    
+    <!ELEMENT name (#PCDATA)>
+    <!ELEMENT adress (#PCDATA)>
+    <!ELEMENT date (#PCDATA)>
+    <!ELEMENT time (#PCDATA)>
+]>
+
+<timeTable>
+    <complexes>
+        <complex code="c2">
+            <name>math</name>
+            <adress>ул. Примерная, 1</adress>
+        </complex>
+    </complexes>
+
+    <lessons>
+        <lesson no="l2" complex="c2">
+            <date>17.01.26</date>
+            <time>14:00</time>
+        </lesson>
+    </lessons>
+</timeTable>
